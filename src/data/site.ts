@@ -13,6 +13,4 @@ export const SITE = {
   credly: 'https://www.credly.com/users/kristofer-fauvette',
   youtube: 'KrisRetroLab',
   cvPdf: '/Images/Kristofer_FAUVETTE_CV.pdf',
-  // Contact form posts directly to Formspree — no backend required.
-  formspreeEndpoint: 'https://formspree.io/f/mqakevob',
 } as const;

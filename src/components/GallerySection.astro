@@ -1,0 +1,113 @@
+---
+// GALLERY — a numbered section of the home page (it used to be its own page,
+// /<lang>/gallery/, which now redirects to /<lang>/#gallery).
+// Zero-code publishing, same philosophy as the blog: drop an image file into
+// content/gallery/ and it appears here as a numbered plate. The caption is
+// derived from the filename:
+//   "2026-03 proliant rack.jpg" → "Proliant rack"
+// (leading date/number groups are stripped, dashes/underscores become spaces).
+import { Image } from 'astro:assets';
+import { UI } from '@i18n/ui';
+import type { Locale } from '@i18n/locales';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  lang: Locale;
+  no: string;
+}
+const { lang, no } = Astro.props;
+const t = UI[lang];
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../../content/gallery/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+
+function captionFromPath(path: string): string {
+  const base = path.split('/').pop()!.replace(/\.[a-z]+$/i, '');
+  const cleaned = base.replace(/^[\d\s._-]+/, '').replace(/[-_]+/g, ' ').trim();
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+const plates = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod], i) => ({
+    image: mod.default,
+    caption: captionFromPath(path),
+    number: String(i + 1).padStart(2, '0'),
+  }));
+---
+
+<section class="page">
+  <SectionHead no={no} title={t.gallery.title} id="gallery" />
+  <p class="lede">{t.gallery.lede}</p>
+
+  {
+    plates.length === 0 ? (
+      <p class="empty">{t.gallery.empty}</p>
+    ) : (
+      <div class="plates">
+        {plates.map((plate) => (
+          <figure>
+            {/* Below the fold on the home page: every plate loads lazily. */}
+            <Image
+              src={plate.image}
+              alt={plate.caption}
+              widths={[480, 960, 1440]}
+              sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+              loading="lazy"
+            />
+            <figcaption class="annot">
+              {t.gallery.figure} {plate.number} — {plate.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: var(--space-4);
+  }
+  .empty {
+    font-style: italic;
+    color: var(--ink-soft);
+    padding-block: var(--space-4);
+    max-width: var(--measure);
+  }
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .plates {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .plates {
+      grid-template-columns: 1fr;
+    }
+  }
+  figure {
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    padding: var(--space-2);
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    padding-top: var(--space-2);
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--rule);
+  }
+</style>

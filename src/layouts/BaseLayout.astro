@@ -47,8 +47,8 @@ const nav = [
   { href: homeHref, label: t.nav.home, current: here === homeHref },
   // the posts index and every individual post count as "Posts"
   { href: `/${lang}/blog/`, label: t.nav.blog, current: here.startsWith(`/${lang}/blog/`) },
-  { href: `/${lang}/gallery/`, label: t.nav.gallery, current: here === `/${lang}/gallery/` },
-  // Contact is a section of the home page, never "the page you are on".
+  // Gallery and Contact are sections of the home page, never "the page you are on".
+  { href: `/${lang}/#gallery`, label: t.nav.gallery, current: false },
   { href: `/${lang}/#contact`, label: t.nav.contact, current: false },
 ];
 const cvCurrent = here === cvHref;

@@ -50,7 +50,7 @@ article pages override `altPath` when a translation is missing.
   sitemap all derive from the collection. Nothing is hardcoded anywhere.
 
 **The gallery pipeline:** drop images into `content/gallery/` →
-`src/pages/[lang]/gallery.astro` globs them, derives captions from filenames,
+`src/components/GallerySection.astro` (section № 04 of the home page) globs them, derives captions from filenames,
 numbers them as "plates". Empty folder → honest empty state. Before committing
 a photo, downscale it (≤2400px long edge) and strip its metadata — phone photos
 carry GPS coordinates, and the originals in the repo are public even though the
@@ -140,6 +140,17 @@ objects, no client-side language state.
 - **Copy buttons** on code blocks: script in `[slug].astro`, styles in
   `global.css` (`.code-block`, `.copy-btn`).
 
+## 2d. Fourth pass (2026-12, owner feedback)
+
+- **Contact form removed** (and with it the Formspree endpoint and the
+  `contactForm` strings). The contact section keeps the direct channels only:
+  email, LinkedIn, GitHub. The site now sends nothing to any third party.
+- **Gallery moved onto the home page** as section `№ 04`
+  (`src/components/GallerySection.astro`), so visitors don't have to find a
+  separate page; contact is now `№ 05`. The nav's Gallery link points to
+  `/<lang>/#gallery`, and the old `/<lang>/gallery/` URLs redirect there
+  (`redirects` in `astro.config.mjs`).
+
 ## 3. Problem / solution log (first rebuild)
 
 1. **Glob-loader ids were slugified.** `index.en.md` became id `"indexen"` — the
@@ -174,7 +185,7 @@ the opposite of the default AI-generated portfolio look.
   "annotation layer": section numbers, dates, tags, captions, nav. Tags are
   bracketed mono text `[DNS]`, not colored pills.
 - **Structure over decoration:** hairline rules, numbered sections
-  (`№ 01…04` on the home page), figure captions, ruled ledger rows. Almost no
+  (`№ 01…05` on the home page), figure captions, ruled ledger rows. Almost no
   motion; everything honours `prefers-reduced-motion`.
 - **Recruiter path is sacred:** the rust CV button in the masthead is on every
   page and is intentionally the loudest element on the site. Keep it one click
