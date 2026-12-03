@@ -150,6 +150,12 @@ objects, no client-side language state.
   separate page; contact is now `№ 05`. The nav's Gallery link points to
   `/<lang>/#gallery`, and the old `/<lang>/gallery/` URLs redirect there
   (`redirects` in `astro.config.mjs`).
+- **Image metadata stripped** from every image in `content/` and `public/`
+  (`exiftool -all=`; pixels verified identical): PNG time chunks, the cert
+  badges' embedded Credly credentials, and the Pi-hole banner's C2PA block.
+  Re-run it on any new image before committing. The unused profile photo
+  `public/Images/image.png` was deleted. Note: some cert files named `.png`
+  are really JPEGs, and exiftool refuses them unless renamed to `.jpg`.
 
 ## 3. Problem / solution log (first rebuild)
 
