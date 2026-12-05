@@ -52,4 +52,14 @@ export const PROJECTS: Project[] = [
     },
     article: 'local-ai-lm-studio',
   },
+  {
+    title: 'edupymac',
+    category: 'Software',
+    tech: ['Python', 'PyQt6', 'QScintilla', 'Claude Code'],
+    description: {
+      fr: "EduPython, l'IDE Python des lycées, réécrit en application native pour Mac (débogueur, console, bibliothèques incluses), avec des agents Claude Code en parallèle.",
+      en: 'EduPython, the Python IDE used in French lycées, rewritten as a native Mac app (debugger, console, bundled libraries), built with parallel Claude Code agents.',
+    },
+    article: 'edupymac-macos-ide',
+  },
 ];
