@@ -28,7 +28,7 @@ La pile technique est Python 3.13, PyQt6 et QScintilla. L'application est empaqu
 
 ### Construit avec des agents Claude Code
 
-Je suis le seul développeur. Pour aller plus vite, je travaille avec des agents Claude Code en parallèle : un agent **chef** assemble les modules et possède les fichiers communs, et des agents **ouvriers** construisent chacun un module dans son propre worktree git, une pull request par module. La CI doit passer avant que quoi que ce soit n'arrive sur `main`. L'interface de chaque module est écrite dans un fichier de contrats, pour que les pièces s'emboîtent au moment de l'assemblage. Ça ne supprime pas la relecture : je lis toujours ce qui est fusionné.
+Je suis le seul développeur. Pour aller plus vite, je travaille avec des agents Claude Code en parallèle : un agent **chef** assemble les modules et possède les fichiers communs, et des agents **ouvriers** construisent chacun un module dans son propre worktree git, une pull request par module. La CI doit passer avant que quoi que ce soit n'arrive sur `main`. L'interface de chaque module est écrite dans un fichier de contrats, pour que les pièces s'emboîtent au moment de l'assemblage.
 
 ### Téléchargement et licence
 

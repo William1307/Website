@@ -28,7 +28,7 @@ The stack is Python 3.13, PyQt6 and QScintilla. It's packaged with Briefcase as 
 
 ### Built with Claude Code agents
 
-I'm the only developer. To go faster, I work with Claude Code agents in parallel: a **leader** agent plugs the modules together and owns the shared files, and **worker** agents each build one module in their own git worktree, one pull request per module. CI has to pass before anything lands on `main`. The interface of every module is written down in a contract file, so the pieces fit when they meet. It doesn't remove the need to review: I still read what gets merged.
+I'm the only developer. To go faster, I work with Claude Code agents in parallel: a **leader** agent plugs the modules together and owns the shared files, and **worker** agents each build one module in their own git worktree, one pull request per module. CI has to pass before anything lands on `main`. The interface of every module is written down in a contract file, so the pieces fit when they meet.
 
 ### Download and licence
 
